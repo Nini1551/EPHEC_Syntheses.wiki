@@ -74,3 +74,7 @@ La plupart des formats d’image de conteneur fonctionnent sur base d’un **sys
 ![Explication du passage d'un dockerfile à un container en passant par une image](https://github.com/Nini1551/EPHEC_Syntheses/blob/main/T206/synthese/chapitre2/dockerfile-to-container.png)
   
 Les images peuvent être construites sur base de **fichiers descriptifs** (Dockerfile, ou containerfile), qui indiquent l’image de base à utiliser, et les opérations à effectuer par dessus cette image de base. Chaque opération génère une nouvelle couche, “personnalisant” ainsi l’image de départ en fonction de l’application souhaitée.  
+
+# 3. Docker en pratique
+
+Voir [T206 ‐ CheatSheet Docker](https://github.com/Nini1551/EPHEC_Syntheses/wiki/T206-%E2%80%90-CheatSheet-Docker)
