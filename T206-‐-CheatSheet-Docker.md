@@ -23,6 +23,7 @@
 * `docker (image) pull <nom de l'image>` : Pour récupérer une image depuis un repository distant (Docker Hub par défaut). Lorsqu’un docker run est effectué sur une image absente, Docker s’occupait de la télécharger depuis le Docker Hub.  En pratique, il a effectué l’équivalent d’un **docker pull nginx**.
 * `docker (image) push <nom de l'image>` : Pour envoyer une image sur le DockerHub
 * `docker commit` : Enregistrer l'état actuel d'un container (couche supérieure inscriptible) par dessus  les couches de l’image d’origine du conteneur pour en faire une nouvelle image.
+* `docker build -t <tag> <chemin du Dockerfile>` : Construire une image sur base d’un Dockerfile. Le tag sera utilisé comme identifiant de l’image. 
 
 # Dockerfile
 Un fichier Dockerfile est un simple fichier texte listant des commandes.  
