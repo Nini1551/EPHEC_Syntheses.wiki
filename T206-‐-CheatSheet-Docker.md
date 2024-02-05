@@ -25,11 +25,12 @@
 * `docker images` / `docker images ls` : Lister les images disponibles sur un hôte
 * `docker (image) pull <nom de l'image>` : Pour récupérer une image depuis un repository distant (Docker Hub par défaut). Lorsqu’un docker run est effectué sur une image absente, Docker s’occupait de la télécharger depuis le Docker Hub.  En pratique, il a effectué l’équivalent d’un **docker pull nginx**.
 * `docker (image) push <nom de l'image>` : Pour envoyer une image sur le DockerHub
-* `docker build -t <tag> <chemin du Dockerfile>` : Construire une image sur base d’un Dockerfile. Le tag sera utilisé comme identifiant de l’image. 
+* `docker build <chemin du Dockerfile>` : Construire une image sur base d’un Dockerfile. Si la commande est faite dans le répertoire où se trouve le Dockerfile, celui-ci ne doit pas être précisé.
+  * `-t <tag>` : Le tag sera utilisé comme identifiant de l’image. 
 * `docker rmi <nom/id>` / `docker images rm <id>` : Supprime l'image avec l'identifiant précisé.
 
 # Dockerfile
-Un fichier Dockerfile est un simple fichier texte listant des commandes.  
+Un fichier Dockerfile est un simple fichier texte listant des commandes. Il doit être appelé `Dockerfile`  
   
 * `FROM <image>` : Indique l’image de base par dessus laquelle la nouvelle image sera construite.  
 * `MAINTAINER <nom>` : Documente le nom du responsable du fichier
