@@ -4,26 +4,29 @@
 
 ## Container
 
-* `docker run <nom-image> [/bin/bash]` : Créer un container au départ d’une image en indiquant le nom de l’image (si cette image n’existe pas sur l’hôte, elle sera automatiquement téléchargée depuis le registre Docker Hub). Pour lancer un shell sur le container, il faut ajouter **/bin/bash** comme commande supplémentaire.
+* `docker run <nom-image> <cmd> ` : Créer un container au départ d’une image en indiquant le nom de l’image (si cette image n’existe pas sur l’hôte, elle sera automatiquement téléchargée depuis le registre Docker Hub). Une commande peut être effectuer à la suite mais n'est pas nécessaire.
   * `-d` : Lancer le container en mode daemon, ce qui permet de récupérer le prompt de la console après son démarrage. Ce paramètre est utile lorsqu’on lance un container de service, qui va tourner en arrière-plan et ne nécessitera pas d’interaction.
   * `--name <nom>` : Assigner un nom personnalisé au container, pour l’identifier et le  référencer plus facilement par la suite. 
-  * `-it` : Interagir avec le conteneur via un shell (nécessite l'utilisation de la commande supplémentaire **/bin/bash**)
+  * `-it` : Interagir avec le conteneur via un shell (nécessite un shell en argument)
   * `-p <host port>:<container port>[/udp]` : Réalise la publication du port qui va relier un port (tcp ou udp) sur l’hôte et un port (éventuellement différent) sur le container. Par défaut, le port du container sera ouvert en tcp.
 * `docker ps` / `docker container ls` : Donner un certain nombre d’informations précieuses, comme l’identifiant du container, son nom (soit généré automatiquement, soit spécifié par l’utilisateur), et des informations concernant les ports, réseaux, volumes associés au container.
   * `-a` : Etendre l’affichage aux containers arrêtés : cela permet parfois de retrouver la trace d’un container qui devrait tourner mais qui s’est crashé.
 * `docker start <nom/id>` : Démarrer l’exécution d’un container déjà créé
 * `docker stop <nom/id>` : Arrêter l’exécution d’un container déjà créé
-* `docker exec -it <nom container> /bin/bash` : Ouvrir un shell sur un container démarré en arrière plan (mode daemon)
+* `docker exec -it <nom container> <cmd>` : Applique une commande à un container déjà lancé (mode daemon)
 * `docker (container) inspect <nom/id>` : Récupérer toutes les informations systèmes liées à un container (dont par exemple l’adresse IP)
 * `docker logs <nom/id>` : récupérer tous les logs qui ont été générés par l’exécution de la commande de démarrage sur le stdout et le stderr du processus correspondant
+* `docker rm <nom/id>` / `docker container rm <nom/id>` : Supprime le container avec l'identifiant spécifié.
+* `docker inspect <nom/id>` : Afficher les informations détaillées du container sous forme JSON
+* `docker commit <nom-container> <nom-image>` : Enregistrer l'état actuel d'un container (couche supérieure inscriptible) par dessus  les couches de l’image d’origine du conteneur pour en faire une nouvelle image.
 
 ## Images
 
 * `docker images` / `docker images ls` : Lister les images disponibles sur un hôte
 * `docker (image) pull <nom de l'image>` : Pour récupérer une image depuis un repository distant (Docker Hub par défaut). Lorsqu’un docker run est effectué sur une image absente, Docker s’occupait de la télécharger depuis le Docker Hub.  En pratique, il a effectué l’équivalent d’un **docker pull nginx**.
 * `docker (image) push <nom de l'image>` : Pour envoyer une image sur le DockerHub
-* `docker commit` : Enregistrer l'état actuel d'un container (couche supérieure inscriptible) par dessus  les couches de l’image d’origine du conteneur pour en faire une nouvelle image.
 * `docker build -t <tag> <chemin du Dockerfile>` : Construire une image sur base d’un Dockerfile. Le tag sera utilisé comme identifiant de l’image. 
+* `docker rmi <nom/id>` / `docker images rm <id>` : Supprime l'image avec l'identifiant précisé.
 
 # Dockerfile
 Un fichier Dockerfile est un simple fichier texte listant des commandes.  
