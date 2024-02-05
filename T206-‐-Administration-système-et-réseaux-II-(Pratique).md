@@ -72,4 +72,37 @@ _Ici, le port 80 est ouvert en tcp._
 Modifier `/usr/share/nginx/html/index.html`
 
 Pour sauvegarder l'image :  
+`docker container commit <nom-du-container> <nom-image>`  
 
+### 3.2. Créer une image sur base d'un Dockerfile
+Dockerfile configuration : 
+`FROM nginx:latest`
+`RUN apt update`
+`RUN apt install -y nano net-tools`
+`COPY index.html /usr/share/nginx/html`  
+  
+`index.html` : page d'accueil personnalisée du site  
+  
+`docker build -t <nom de l'image>` dans le répertoire pour créer une nouvelle image sur base de l'image `nginx` 
+
+## 4. Exercices récapitulatifs
+
+### 4.1. Démarrer un serveur Web Apache
+
+* Trouvez une image Apache sur le Docker Hub  _httpd_
+* Démarrez un container sur base de cette image et vérifiez qu’il fonctionne sur localhost via votre navigateur. _/usr/local/apache2/htdocs/index.html_
+* Créez un second virtualhost sur le port 8080. `docker run -p8080:80 --name=mon-apache2 httpd` **NE COMPRENDS PAS CE QUI EST DEMANDER / A METTRE A JOUR**
+
+
+### 4.2. Lancer un résolveur Bind dans un container Docker
+
+**A COMPLETER / PAS COMPRIS**
+
+### 4.3. Container avec script Python 
+
+Placer le Dockerfile dans le même répertoire que le script (qui sera appelé _script.py_).  
+  
+Dockerfile :  
+`FROM python:latest`  
+`COPY script.py /usr/src/app/script.py`  
+`CMD ["python", "/usr/src/app/script.py"]`
