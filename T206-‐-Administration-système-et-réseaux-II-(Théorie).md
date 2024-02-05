@@ -77,4 +77,38 @@ Les images peuvent être construites sur base de **fichiers descriptifs** (Docke
 
 # 3. Docker en pratique
 
-Voir [T206 ‐ CheatSheet Docker](https://github.com/Nini1551/EPHEC_Syntheses/wiki/T206-%E2%80%90-CheatSheet-Docker)
+[T206 ‐ CheatSheet Docker](https://github.com/Nini1551/EPHEC_Syntheses/wiki/T206-%E2%80%90-CheatSheet-Docker)  
+[Documentation Docker](https://docs.docker.com/engine/reference/run/)  
+  
+Ce qui suit consistera en des illustrations pratiques.  
+
+## Création d'un container & Publication de port
+
+Nous souhaitons que notre serveur Web puisse être accessible de l’extérieur de l’hôte. Imaginons que l’hôte héberge déjà un service sur le port 80. Nous allons donc utiliser le port 3000 de l’hôte pour notre serveur web, et faire en sorte que le trafic reçu sur ce port 3000 soit redirigé vers le port 80 du container :  
+  
+![Gestion de port Docker](https://github.com/Nini1551/EPHEC_Syntheses/blob/main/T206/synthese/chapitre3/pub_port.png)
+  
+`docker run -d -p 3000:80 --name web nginx`  
+  
+A présent, notre service sera accessible sur l’adresse IP de l’hôte, via le port 3000 (http://<host IP>:3000/). Dans l’exemple ci-dessous, le client lynx utilise l’adresse locale de l’hôte et son port 3000, qui est donc redirigé vers l’adresse IP interne du container, sur le port 80.  
+  
+![Container Build](https://github.com/Nini1551/EPHEC_Syntheses/blob/main/T206/synthese/chapitre3/pub-port.gif)
+  
+## Gestion des images
+  
+![schéma création d'un container via un Dockerfile](https://github.com/Nini1551/EPHEC_Syntheses/blob/main/T206/synthese/chapitre3/Image_et_container.jpg)
+  
+Deux techniques sont possibles pour créer des images : 
+* Partir d’un container en cours d’exécution, et en effectuer un **snapshot** : Enregistrer son état actuel (couche supérieure inscriptible) par dessus  les couches de l’image d’origine du conteneur pour en faire une nouvelle image. C’est l’opération `docker commit`. Cette technique permet de configurer un container à la main, puis, une fois l’état visé obtenu, de sauvegarder cette configuration dans une image. L’inconvénient de cette méthode est que l’historique des opérations appliquées pour obtenir l’image n’est plus accessible.  
+
+* Créer une image depuis une image de base (généralement une distribution Linux), en listant les opérations nécessaires pour adapter cette image de base à l’usage applicatif prévu. Ces opérations consistent soit à exécuter des commandes, soit à copier des fichiers dans le système de fichiers cible, ou encore à configurer les paramètres d’exécution des futurs containers.  Chaque étape de construction de l’image représente une nouvelle couche par dessus l’image de base.  Il s’agit en fait de rédiger le **plan de construction** de l’image.  Cela se fait dans un fichier spécifique appelé **Dockerfile**. Contrairement à la première méthode, l’utilisation d’un Dockerfile permet de documenter explicitement les opérations effectuées pour obtenir l’image.  
+  
+Dans l’exemple du screencast ci-dessous, une image représentant un simple poste client avec quelques outils de débugging est construite.  Le Dockerfile est très simple, et comporte trois lignes :  
+* L’image de base (ubuntu)
+* Un RUN qui sert à installer les outils nécessaires (après un apt-update)
+* le CMD, qui se contente de lancer un shell. 
+Ces trois lignes définissent trois couches sur l’image de base.  
+  
+![Docker Build](https://github.com/Nini1551/EPHEC_Syntheses/blob/main/T206/synthese/chapitre3/docker-build.gif)
+  
+On assiste lors du premier build à l’installation des packages demandés. Notez cependant qu’au second build, comme les couches intermédiaires sont restées en cache, l’image n’est pas réellement reconstruite.  On peut clairement observer les trois étapes de la construction de l’image qui génèrent chacune une couche supplémentaire, identifiée par un hash.  
