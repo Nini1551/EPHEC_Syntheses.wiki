@@ -1,0 +1,75 @@
+# TP1
+
+## 1. Premier container
+
+### 1.1 Hello World
+
+`docker run hello-world`  
+* Pouvez-vous expliquer avec vos mots ce qui s’est passé suite à l’exécution de cette commande?  
+_La commande essaye de lancer un container sur base de l'image 'hello-world' sur le repository Docker. Puisque celui-ci n'existe pas, il est créé._
+
+### 1.2 Observer un container
+
+`docker container ls -a`
+
+* Retrouvez les informations suivantes sur le container lancé précédemment :
+  * Quel est son identifiant ?  _3bcfedc38ab5_
+  * Quel est son nom ?  _competent_mestorf_
+  * Quel est son état ?  _Exited (0)_
+  * Quel est le nom de son image? Avez-vous vu au point 1.1. d’‘où cette image provenait?  _hello-world. Elle provient du repository Docker._
+  * Quelle commande le container a-t-il exécuté?  /hello
+* Si vous avez installer Docker Desktop, pouvez-vous retrouver ces mêmes informations dans l’interface graphique?
+_Oui, elles peuvent tout être retrouvées avec d'autres._
+
+### 1.3 Les images
+
+`docker images ls`
+
+* Quelles informations voyez-vous? Quel est le lien avec ce que vous avez observé auparavant?
+_La liste des images téléchargées. Il s'agit de la base utilisée par le container pour se lancer._
+* Comparez l’output de cette commande avec la vue correspondante de l’interface graphique.
+_On y voit l'image hello-world (son nom, son tag, son id, quand elle a été créée, sa taille)_
+* Essayez de trouver la commande qui vous permettra de supprimer cette image. C’est une bonne idée de ne pas conserver les images non utilisées sur votre système de fichiers : même avec la mutualisation de couches, elles prennent de l’espace sur le disque!
+_`docker images rm <nom/id>` / `docker rmi <nom/id>`  Il faut d'abord supprimer les containers qui se base sur l'image qu'on souhaite supprimer._
+
+## 2. Utiliser un container
+
+### 2.1 Interagir avec un container
+
+`docker run -it ubuntu bash`
+
+* A quoi servent les options i et t dans la commande ci-dessus? 
+Elles permettent d'afficher et d'interagir avec le shell émuler.
+* Chaque container Docker est destiné à exécuter une commande unique. Quelle est-elle dans ce cas-ci?
+_Elle exécute la commande 'bash'_
+* Dans le container, quels sont les processus présents? Et leurs PIDs?
+_ 1 bash_
+_11 ps_
+* Avec quel utilisateur êtes-vous loggé?
+_root_
+* Votre container a-t’il accès à Internet? Qui est son résolveur? 
+_Il a accès à Internet. Le résolveur est 192.168.65.7._
+
+### 2.2 Inspecter un container
+* Chaque container dispose d’une interface réseau. Quelle est l’adresse IP de l’interface de votre container?
+_172.17.0.1_
+* Votre container a-t’il des ports ouverts?
+_Non ('HostConfig': {"PortBindings": {}})_
+
+### 2.3. Faire tourner un service dans un container
+
+`docker run -p80:80 --name=mon-serveur-web nginx`
+
+* Examinez à présent le container ainsi lancé, soit depuis l’interface graphique, soit depuis la console. Que voyez-vous, au niveau des “ports” ?
+_Pas de ports ouverts_
+* Analysez le container et comparez les informations relatives aux ports ouverts avec celles obtenues deux étapes plus tôt. Quelle est la différence ?
+_Ici, le port 80 est ouvert en tcp._
+
+## 3. Construire des images
+
+### 3.1. Figer un container
+`docker exec -it <nom-du-container> /bin/bash`
+Modifier `/usr/share/nginx/html/index.html`
+
+Pour sauvegarder l'image :  
+
