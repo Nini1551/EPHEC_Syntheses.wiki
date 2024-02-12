@@ -91,12 +91,13 @@ Dockerfile configuration :
 
 * Trouvez une image Apache sur le Docker Hub  _httpd_
 * Démarrez un container sur base de cette image et vérifiez qu’il fonctionne sur localhost via votre navigateur. _/usr/local/apache2/htdocs/index.html_
-* Créez un second virtualhost sur le port 8080. `docker run -p8080:80 --name=mon-apache2 httpd` **NE COMPRENDS PAS CE QUI EST DEMANDER / A METTRE A JOUR**
-
+* Créez un second virtualhost sur le port 8080. `docker run -p80:80 -p8080:8080 --name=mon-apache httpd` **A CORRIGER / NE MARCHE PAS** 
+* Personnalisez la page d’accueil des deux virtual hosts.
+* Créez un Dockerfile permettant d’obtenir une image avec votre configuration Apache personnalisée.
 
 ### 4.2. Lancer un résolveur Bind dans un container Docker
 
-**A COMPLETER / PAS COMPRIS**
+**A COMPLETER**
 
 ### 4.3. Container avec script Python 
 
