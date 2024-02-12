@@ -6,7 +6,7 @@
 
 * `docker run <nom-image> <cmd> ` : Créer un container au départ d’une image en indiquant le nom de l’image (si cette image n’existe pas sur l’hôte, elle sera automatiquement téléchargée depuis le registre Docker Hub). Une commande peut être effectuer à la suite mais n'est pas nécessaire.
   * `-d` : Lancer le container en mode daemon, ce qui permet de récupérer le prompt de la console après son démarrage. Ce paramètre est utile lorsqu’on lance un container de service, qui va tourner en arrière-plan et ne nécessitera pas d’interaction.
-  * `--name <nom>` : Assigner un nom personnalisé au container, pour l’identifier et le  référencer plus facilement par la suite. 
+  * `--name=<nom>` : Assigner un nom personnalisé au container, pour l’identifier et le  référencer plus facilement par la suite. 
   * `-it` : Interagir avec le conteneur via un shell (nécessite un shell en argument)
   * `-p <host port>:<container port>[/udp]` : Réalise la publication du port qui va relier un port (tcp ou udp) sur l’hôte et un port (éventuellement différent) sur le container. Par défaut, le port du container sera ouvert en tcp.
 * `docker ps` / `docker container ls` : Donner un certain nombre d’informations précieuses, comme l’identifiant du container, son nom (soit généré automatiquement, soit spécifié par l’utilisateur), et des informations concernant les ports, réseaux, volumes associés au container.
