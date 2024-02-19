@@ -9,6 +9,12 @@
   * `--name=<nom>` : Assigner un nom personnalisé au container, pour l’identifier et le  référencer plus facilement par la suite. 
   * `-it` : Interagir avec le conteneur via un shell (nécessite un shell en argument)
   * `-p <host port>:<container port>[/udp]` : Réalise la publication du port qui va relier un port (tcp ou udp) sur l’hôte et un port (éventuellement différent) sur le container. Par défaut, le port du container sera ouvert en tcp.
+  * `--mount <CMD>` : Créer un fichier partagé avec la machine hôte via une commande.
+    * CMD : Chaque attribut est définit par un '='. Différents attributs sont séparés d'une ','.
+      * type : Type de partage nécessaire. exemple : _bind_
+      * source : Répertoire de la machine hôte à partager
+      * target : Répertoire du container à partager
+  * `--network=<name>` : Connecte le container créé au réseau nommé.
 * `docker ps` / `docker container ls` : Donner un certain nombre d’informations précieuses, comme l’identifiant du container, son nom (soit généré automatiquement, soit spécifié par l’utilisateur), et des informations concernant les ports, réseaux, volumes associés au container.
   * `-a` : Etendre l’affichage aux containers arrêtés : cela permet parfois de retrouver la trace d’un container qui devrait tourner mais qui s’est crashé.
 * `docker start <nom/id>` : Démarrer l’exécution d’un container déjà créé
@@ -29,7 +35,24 @@
   * `-t <tag>` : Le tag sera utilisé comme identifiant de l’image. 
 * `docker rmi <nom/id>` / `docker images rm <id>` : Supprime l'image avec l'identifiant précisé.
 
+## Volumes
+
+* `docker volume create <name>` : Créer un volume avec un nom spécifique.
+* `docker volume ls` / `docker volume` : Afficher les volumes disponibles sur la machine hôte.
+* `docker volume rm <name>` : Effacer le volume nommé.
+* `docker volume inspect <name>` : Afficher les informations détaillées du volume sous forme JSON.
+
+## Networks
+
+* `docker network create <name>` : Créer un network avec un nom spécifique.
+* `docker network ls` : Afficher les networks disponibles sur la machine hôte.
+* `docker network inspect <name>` : Afficher les informations détaillées du réseau sous forme JSON.
+* `docker network remove <name> ` : Effacer le réseau nommé.
+* `docker network connect <network> <container>` : Connecte le container nommé au réseau bridge nommé.
+* `docker network disconnect <network> <container>` : Déconnecte le container nommé au réseau bridge nommé.
+
 # Dockerfile
+
 Un fichier Dockerfile est un simple fichier texte listant des commandes. Il doit être appelé `Dockerfile`  
   
 * `FROM <image>` : Indique l’image de base par dessus laquelle la nouvelle image sera construite.  
@@ -41,3 +64,18 @@ Un fichier Dockerfile est un simple fichier texte listant des commandes. Il doit
 * `VOLUME <point de montage>` : Indique un répertoire de montage pour un volume.  Le nom du volume sera spécifié lors du lancement du container.  
 * `CMD [<commande>]` : Indique quelle commande exécuter au démarrage du container, si aucune commande n’a été indiquée dans le “docker run”
 * `ENTRYPOINT [<commande>]` : Indique également la commande de démarrage du container. Contrairement à CMD, lorsque ENTRYPOINT est utilisé, le dernier paramètre du ‘docker run’ ne va pas écraser la commande ENTRYPOINT mais y être concaténé. 
+
+# Docker-compose
+
+Un fichier Docker-compose permet de définir dans un seul fichier tous les paramètres nécessaires au lancement d’une application multi-containers sur un hôte unique.  
+  
+* `version: ` : version de Docker utilisée
+* `name: ` : nom du Docker-compose
+* `services` : containers à lancer
+  * `<nom du container>`
+    * `image: ` : image du container
+    * `ports: ` : ports ouverts du container (`<port de l'hôte>:<port du container>`)
+    * `networks: ` : réseau du container
+    * `volumes: ` : volume de base du container
+* `network` : networks utilisés du Docker-compose
+* `volumes` : volumes utilisés du DOcker-compose
